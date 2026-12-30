@@ -453,6 +453,7 @@ const HOME_DEFAULTS=[
   {id:"bt_today",page:"হোম",label:"আজকের কাজ",icon:"task",link:"",img:"",color:"#e5402a",on:true},
   {id:"bt_ads",page:"হোম",label:"বিজ্ঞাপন",icon:"ads",link:"",img:"",color:"#16a34a",on:true}
 ];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function showErr(msg){
   let b=document.getElementById("errBox");
   if(!b){ b=document.createElement("div"); b.id="errBox"; b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:999;background:#fff3cd;color:#7a4b00;border:1px solid #f0c36d;border-radius:12px;padding:10px;font-size:12px;line-height:1.5;word-break:break-all"; document.body.appendChild(b); }
