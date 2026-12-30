@@ -99,6 +99,13 @@ nav .center-slot .fab-lbl{position:absolute;bottom:6px;font-size:11px;font-weigh
 
 #grid .ic:has(img),.row3 .ic:has(img){width:64px!important;height:64px!important;border-radius:20px!important;background:#fff!important;}
 #grid .ic img,.row3 .ic img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:inherit;}
+
+/* ===== home buttons: logo only, name below ===== */
+.tile-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.tile{width:100%;aspect-ratio:1/1;border:0;border-radius:22px;background:#2f9a4f;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;cursor:pointer;box-shadow:0 10px 20px -14px rgba(11,122,43,.6);overflow:hidden;}
+.tile img{width:100%;height:100%;object-fit:contain;display:block;}
+.tile:active{transform:scale(.97);}
+.tile-name{font-size:14px;font-weight:700;color:#0b7a2b;text-align:center;line-height:1.3;}
 </style>
 </head>
 <body>
@@ -519,6 +526,18 @@ function row3Btns(app){
   if(custom.length) return custom;
   return ROW3_IDS.map(id=>homeBtns(app).find(b=>b.id===id)).filter(b=>b&&b.on!==false);
 }
+/* one home button: logo only, the name sits under it, outside the button */
+function makeTile(x){
+  const wrap=document.createElement("div"); wrap.className="tile-wrap";
+  const bt=document.createElement("button"); bt.className="tile";
+  bt.dataset.route=ROUTE_OF[x.id]||"";
+  if(x.link) bt.dataset.link=x.link;
+  bt.setAttribute("aria-label",x.label||"");
+  bt.innerHTML = x.img ? '<img src="'+esc(x.img)+'" alt="">' : svg(I[x.icon]?x.icon:"task",44,1.6,"#ffffff");
+  const nm=document.createElement("span"); nm.className="tile-name"; nm.textContent=x.label||"";
+  wrap.appendChild(bt); wrap.appendChild(nm);
+  return wrap;
+}
 function homeBtns(app){
   const list=Array.isArray(app.buttons)?app.buttons.slice():Object.values(app.buttons||{});
   HOME_DEFAULTS.forEach(d=>{ if(!list.some(b=>b&&b.id===d.id)) list.push(d); });
@@ -532,26 +551,12 @@ function applyApp(app){
   if(b.name) document.title=b.name;
   const grid=document.getElementById("grid");
   grid.innerHTML="";
-  TOP_IDS.map(id=>homeBtns(app).find(b=>b.id===id)).filter(x=>x&&x.on&&!(app.features&&app.features[{bt_micro:"micro",bt_quiz:"quiz",bt_withdraw:"withdraw",bt_refer:"refer",bt_bonus:"bonus",bt_ads:"ads",bt_nav_recharge:"recharge",bt_nav_exchange:"exchange",bt_nav_support:"support",bt_nav_account:"account"}[x.id]]===false)).forEach(x=>{
-    const bt=document.createElement("button");
-    bt.dataset.route=ROUTE_OF[x.id]||"";
-    if(x.link) bt.dataset.link=x.link;
-    const icon=x.img?'<img src="'+x.img+'" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:inherit">':svg(I[x.icon]?x.icon:"task",22,1.8,x.color||"#0b7a2b");
-    bt.innerHTML='<span class="ic" style="background:'+(x.color||"#0b7a2b")+'1a;overflow:hidden">'+icon+'</span>'+esc(x.label);
-    grid.appendChild(bt);
-  });
+  TOP_IDS.map(id=>homeBtns(app).find(b=>b.id===id)).filter(x=>x&&x.on&&!(app.features&&app.features[{bt_micro:"micro",bt_quiz:"quiz",bt_withdraw:"withdraw",bt_refer:"refer",bt_bonus:"bonus",bt_ads:"ads",bt_nav_recharge:"recharge",bt_nav_exchange:"exchange",bt_nav_support:"support",bt_nav_account:"account"}[x.id]]===false)).forEach(x=>{ grid.appendChild(makeTile(x)); });
   setBanners((app.banners||[]).filter(x=>x.on));
   const row=document.getElementById("row3");
   if(row){
     row.innerHTML="";
-    row3Btns(app).forEach(x=>{
-      const bt=document.createElement("button");
-      bt.dataset.route=ROUTE_OF[x.id]||"";
-      if(x.link) bt.dataset.link=x.link;
-      const icon=x.img?'<img src="'+x.img+'" alt="" style="width:100%;height:100%;object-fit:contain">':svg(I[x.icon]?x.icon:"task",20,1.8,x.color||"#0b7a2b");
-      bt.innerHTML='<span class="ic" style="background:'+(x.color||"#0b7a2b")+'1a;overflow:hidden">'+icon+'</span>'+esc(x.label);
-      row.appendChild(bt);
-    });
+    row3Btns(app).forEach(x=>{ row.appendChild(makeTile(x)); });
   }
   (app.buttons||[]).filter(x=>x.page==="নিচের বার").forEach(x=>{
     const r=ROUTE_OF[x.id]; if(!r) return;
