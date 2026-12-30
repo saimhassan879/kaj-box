@@ -442,6 +442,21 @@ const FRAME_IDS=["mjFrame","myFrame","quizFrame","wdFrame","refFrame","bonusFram
 function pushApp(){
   FRAME_IDS.forEach(id=>{ const f=document.getElementById(id); if(f&&f.contentWindow) f.contentWindow.postMessage({type:"app",app:APP},"*"); });
 }
+/* the six home buttons always exist; the admin's version of each one overrides the default */
+const HOME_DEFAULTS=[
+  {id:"bt_micro",page:"হোম",label:"মাইক্রো জব",icon:"task",link:"",img:"",color:"#16a34a",on:true},
+  {id:"bt_quiz",page:"হোম",label:"কুইজ",icon:"quiz",link:"",img:"",color:"#16a34a",on:true},
+  {id:"bt_withdraw",page:"হোম",label:"উইথড্র",icon:"wallet",link:"",img:"",color:"#16a34a",on:true},
+  {id:"bt_refer",page:"হোম",label:"রেফার",icon:"users",link:"",img:"",color:"#16a34a",on:true},
+  {id:"bt_bonus",page:"হোম",label:"বোনাস",icon:"gift",link:"",img:"",color:"#16a34a",on:true},
+  {id:"bt_today",page:"হোম",label:"আজকের কাজ",icon:"task",link:"",img:"",color:"#e5402a",on:true},
+  {id:"bt_ads",page:"হোম",label:"বিজ্ঞাপন",icon:"ads",link:"",img:"",color:"#16a34a",on:true}
+];
+function homeBtns(app){
+  const list=Array.isArray(app.buttons)?app.buttons.slice():Object.values(app.buttons||{});
+  HOME_DEFAULTS.forEach(d=>{ if(!list.some(b=>b&&b.id===d.id)) list.push(d); });
+  return list.filter(Boolean);
+}
 function applyApp(app){
   APP=app;
   const b=app.brand||{};
@@ -450,7 +465,7 @@ function applyApp(app){
   if(b.name) document.title=b.name;
   const grid=document.getElementById("grid");
   grid.innerHTML="";
-  (app.buttons||[]).filter(x=>x.page==="হোম"&&x.on&&!(app.features&&app.features[{bt_micro:"micro",bt_quiz:"quiz",bt_withdraw:"withdraw",bt_refer:"refer",bt_bonus:"bonus",bt_ads:"ads",bt_nav_recharge:"recharge",bt_nav_exchange:"exchange",bt_nav_support:"support",bt_nav_account:"account"}[x.id]]===false)).forEach(x=>{
+  homeBtns(app).filter(x=>x.page==="হোম"&&x.on&&!(app.features&&app.features[{bt_micro:"micro",bt_quiz:"quiz",bt_withdraw:"withdraw",bt_refer:"refer",bt_bonus:"bonus",bt_ads:"ads",bt_nav_recharge:"recharge",bt_nav_exchange:"exchange",bt_nav_support:"support",bt_nav_account:"account"}[x.id]]===false)).forEach(x=>{
     const bt=document.createElement("button");
     bt.dataset.route=ROUTE_OF[x.id]||"";
     if(x.link) bt.dataset.link=x.link;
