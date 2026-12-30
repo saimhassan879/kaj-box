@@ -37,7 +37,7 @@ button{font-family:inherit;cursor:pointer}
 .notice .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--cream)}
 
 /* grids */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 9px;width:calc(100% - 32px);margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 6px;width:calc(100% - 32px);margin-left:auto;margin-right:auto}
 .grid button{background:#2f9a4f;border:1px solid #2f9a4f;border-radius:var(--r-md);padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#ffffff;box-shadow:0 6px 12px -10px rgba(11,122,43,.6)}
 .grid button:active{background:#27843f}
 .ic{width:44px;height:44px;border-radius:var(--r-md);background:var(--soft);color:var(--coral-d);display:grid;place-items:center}
@@ -63,7 +63,7 @@ button{font-family:inherit;cursor:pointer}
 .bn-dots i.on{width:18px;background:#fff}
 
 
-.row3{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 9px}
+.row3{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 6px}
 .row3 button{background:#2f9a4f;border:1px solid #2f9a4f;border-radius:var(--r-md);padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#ffffff;box-shadow:0 4px 10px -10px rgba(11,122,43,.4)}
 
 /* bottom navigation: 5 items, previous colour scheme */
@@ -102,17 +102,33 @@ nav .center-slot .fab-lbl{position:absolute;bottom:6px;font-size:11px;font-weigh
 
 /* ===== home buttons: green tile, logo only, name pill below ===== */
 .tile-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;}
-.tile{width:calc(88% + 2px);aspect-ratio:1.065/1;border:0;border-radius:24px;background:#2f9a4f;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;cursor:pointer;box-shadow:0 10px 20px -14px rgba(11,122,43,.6);overflow:hidden;}
+.tile{width:calc((88% + 2px) * 1.05);aspect-ratio:1.18/1;border:0;border-radius:24px;background:#2f9a4f;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;cursor:pointer;box-shadow:0 10px 20px -14px rgba(11,122,43,.6);overflow:hidden;}
 .tile img{width:100%;height:100%;object-fit:contain;display:block;background:transparent;}
 .tile:active{transform:scale(.97);}
 .tile-name{display:block;width:88%;background:none;color:#111111;font-size:13px;font-weight:700;text-align:center;line-height:1.3;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row3 .tile-wrap{width:100%;}
-.row3 .tile{width:calc(88% + 2px);height:auto;aspect-ratio:1.065/1;border-radius:24px;}
+.row3 .tile{width:calc((88% + 2px) * 1.05);height:auto;aspect-ratio:1.18/1;border-radius:24px;}
 .row3 .tile img{object-fit:contain;}
 .row3 .tile-name{width:88%;}
 .bn-card{margin:24px 0 0;padding:5px;border-radius:24px;background:#fff;border:1.5px solid #cfe6d7;box-sizing:border-box;}
 .bn-head{background:linear-gradient(120deg,#0b7a2b,#22c55e);color:#fff;font-weight:700;font-size:15px;padding:12px 18px;text-align:center;}
 .bn-card .banner{margin:0!important;border-radius:19px!important;}
+@keyframes nbFade{from{opacity:0}to{opacity:1}}
+@keyframes nbUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.nbSheet{width:100%;max-width:420px;max-height:82vh;background:#fdfcf9;border-radius:28px 28px 22px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;animation:nbUp .32s cubic-bezier(.22,.8,.25,1);}
+.nbHead{background:linear-gradient(135deg,#22c55e,#0b7a2b 60%,#053d18);color:#fff;padding:18px 18px;display:flex;align-items:center;gap:12px;}
+.nbIc{width:44px;height:44px;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;flex:none;}
+.nbH1{font-size:18px;font-weight:700;}
+.nbH2{font-size:12px;opacity:.85;margin-top:2px;}
+.nbX{margin-left:auto;width:36px;height:36px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer;}
+.nbList{padding:14px 14px 18px;overflow:auto;display:flex;flex-direction:column;gap:12px;}
+.nbCard{display:flex;background:#fff;border-radius:18px;box-shadow:0 10px 20px -16px rgba(11,122,43,.55);border:1px solid #e3efe6;overflow:hidden;}
+.nbBar{width:5px;background:linear-gradient(180deg,#facc15,#f59e0b);flex:none;}
+.nbBody{padding:13px 14px;flex:1;min-width:0;}
+.nbTitle{font-size:15px;font-weight:700;color:#0b3d1d;}
+.nbText{font-size:14px;color:#3d5a48;margin-top:5px;line-height:1.55;white-space:pre-line;}
+.nbTime{font-size:11px;color:#8aa597;margin-top:8px;}
+.nbEmpty{text-align:center;color:#7a9184;padding:30px 10px;font-size:14px;}
 </style>
 </head>
 <body>
@@ -489,15 +505,23 @@ let NOTICES=[];
 function seenIds(){ try{ return JSON.parse(localStorage.getItem("kb_seen")||"[]"); }catch(e){ return []; } }
 function showNoticeBox(){
   let b=document.getElementById("noticeBox");
-  if(!b){
-    b=document.createElement("div"); b.id="noticeBox";
-    b.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:400;display:flex;align-items:center;justify-content:center;padding:18px";
-    b.onclick=(e)=>{ if(e.target===b) b.remove(); };
-    document.body.appendChild(b);
-  }
-  const list=NOTICES.slice().sort((x,y)=>(y.time||0)-(x.time||0));
-  b.innerHTML='<div style="background:#fff;border-radius:22px;padding:20px;max-width:380px;width:100%;max-height:80vh;overflow:auto;font-family:inherit"><div style="font-size:18px;font-weight:700;color:#0b7a2b;margin-bottom:12px">নোটিশ</div>'+(list.map(n=>'<div style="border-bottom:1px solid #eee;padding:10px 0"><b style="font-size:15px">'+esc(n.title||"")+'</b><div style="font-size:14px;color:#456;margin-top:4px;white-space:pre-line">'+esc(n.text||"")+'</div></div>').join("")||'<p style="color:#789">এখনো কোনো নোটিশ নেই</p>')+'<button onclick="this.closest(\'#noticeBox\').remove()" style="margin-top:14px;width:100%;padding:12px;border:0;border-radius:14px;background:#0b7a2b;color:#fff;font-weight:700">বন্ধ করুন</button></div>';
-  const seen=NOTICES.map(n=>n.id); localStorage.setItem("kb_seen",JSON.stringify(seen));
+  if(b) b.remove();
+  b=document.createElement("div"); b.id="noticeBox";
+  b.style.cssText="position:fixed;inset:0;background:rgba(5,40,18,.42);backdrop-filter:blur(3px);z-index:400;display:flex;align-items:flex-end;justify-content:center;padding:14px;animation:nbFade .2s ease";
+  b.onclick=function(e){ if(e.target===b) b.remove(); };
+  document.body.appendChild(b);
+  const list=NOTICES.slice().sort(function(x,y){ return (y.time||0)-(x.time||0); });
+  const cards=list.map(function(n){
+    const d=n.time?new Date(n.time).toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+    return '<div class="nbCard"><div class="nbBar"></div><div class="nbBody"><div class="nbTitle">'+esc(n.title||"ঘোষণা")+'</div>'+(n.text?'<div class="nbText">'+esc(n.text)+'</div>':'')+(d?'<div class="nbTime">'+d+'</div>':'')+'</div></div>';
+  }).join("");
+  b.innerHTML='<div class="nbSheet">'
+    +'<div class="nbHead"><div class="nbIc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg></div><div><div class="nbH1">নোটিশ</div><div class="nbH2">'+list.length+'টি ঘোষণা</div></div><button class="nbX" aria-label="বন্ধ">&times;</button></div>'
+    +'<div class="nbList">'+(cards||'<div class="nbEmpty">এখনো কোনো নোটিশ নেই</div>')+'</div>'
+    +'</div>';
+  b.querySelector(".nbX").onclick=function(){ b.remove(); };
+  const seen=NOTICES.map(function(n){ return n.id; });
+  localStorage.setItem("kb_seen",JSON.stringify(seen));
   updateNoticeBadge();
 }
 function updateNoticeBadge(){
